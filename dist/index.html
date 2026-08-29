@@ -1,0 +1,2987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentinel Design System - Token Documentation Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #334155;
+      --border-color: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-primary: #8b5cf6;
+      --accent-success: #10b981;
+      --accent-warning: #f59e0b;
+      --accent-danger: #ef4444;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #311042 50%, #0f172a 100%);
+      padding: 48px 32px;
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .header-content {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      background: rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      color: #c4b5fd;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    h1 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+      background: linear-gradient(to right, #ffffff, #c4b5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 800px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 32px auto;
+      padding: 0 24px;
+    }
+
+    /* Architecture Alert Box */
+    .architecture-box {
+      background: #1e1e38;
+      border-left: 6px solid var(--accent-primary);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 40px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .architecture-box h2 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: #a78bfa;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .architecture-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
+    .arch-card {
+      background: rgba(15, 23, 42, 0.6);
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .arch-card.primitive { border-top: 3px solid var(--accent-warning); }
+    .arch-card.ui-role { border-top: 3px solid var(--accent-success); }
+    .arch-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tag-forbidden {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .tag-allowed {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 280px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--accent-primary);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--bg-card);
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--accent-primary);
+      color: #fff;
+    }
+
+    /* Token Grid & Swatches */
+    .section-title {
+      font-size: 1.6rem;
+      margin: 40px 0 20px 0;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+      border-color: #475569;
+    }
+
+    .swatch {
+      height: 120px;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+    }
+    .swatch-label {
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      color: #fff;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+    .token-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+    .token-path {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+
+    .code-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0,0,0,0.3);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      margin-top: 6px;
+      color: #cbd5e1;
+    }
+    .copy-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .copy-btn:hover {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+
+    /* Spacing Items */
+    .spacing-visual {
+      height: 60px;
+      background: rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+    }
+    .spacing-bar {
+      height: 24px;
+      background: var(--accent-primary);
+      border-radius: 4px;
+    }
+
+    /* Typography Table */
+    .typo-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+    .typo-table th, .typo-table td {
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .typo-table th {
+      background: #0f172a;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+    .typo-preview {
+      color: #fff;
+    }
+
+    /* Shadow Demo Card */
+    .shadow-box {
+      height: 100px;
+      background: #334155;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    /* Toast Notice */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent-success);
+      color: #000;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+      display: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <span class="badge">Sentinel Design System</span>
+      <h1>Design Token Explorer</h1>
+      <p class="subtitle">Official documentation portal for Sentinel Primitive Colors (Foundations) and Color Roles (UI Rules), spacing, typography, and shadow effects.</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Architecture Rule Alert -->
+    <div class="architecture-box">
+      <h2>⚡ Design System Architecture Rules</h2>
+      <p style="color: #cbd5e1;">The Sentinel Design System enforces a strict two-tier color hierarchy for maintainability, theme-ability, and visual consistency across all applications:</p>
+      <div class="architecture-grid">
+        <div class="arch-card primitive">
+          <h3>Primitive Colors <span class="tag-forbidden">DO NOT USE DIRECTLY IN UI</span></h3>
+          <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 4px;">Foundational palettes (raw hex values e.g. <code>primary100</code>, <code>neutral90</code>). These act solely as source references for Color Roles.</p>
+        </div>
+        <div class="arch-card ui-role">
+          <h3>Color Roles <span class="tag-allowed">APPLY DIRECTLY TO UI</span></h3>
+          <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 4px;">Semantic tokens (e.g. <code>--color-primary</code>, <code>--color-surface</code>, <code>--color-on-primary</code>). Use these variables exclusively in your component styles.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="tokenSearch" placeholder="Search tokens by name, CSS variable, or color value..." onkeyup="filterTokens()">
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('roles')">Color Roles (UI Applied)</button>
+        <button class="tab-btn" onclick="switchTab('primitives')">Primitive Colors (Foundations)</button>
+        <button class="tab-btn" onclick="switchTab('spacing')">Spacing</button>
+        <button class="tab-btn" onclick="switchTab('typography')">Typography</button>
+        <button class="tab-btn" onclick="switchTab('effects')">Effects & Shadows</button>
+      </div>
+    </div>
+
+    <!-- Tab 1: Color Roles (UI Rules) -->
+    <div id="tab-roles" class="tab-content">
+      <h2 class="section-title">🎨 Color Roles (UI Component Tokens)</h2>
+      <div class="grid">
+        
+          <div class="card token-card" data-search="color roles.primary --color-primary #741bcd">
+            <div class="swatch" style="background-color: var(--color-primary, #741bcd);">
+              <span class="swatch-label">#741bcd</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">primary</div>
+              <div class="token-path">color roles.primary</div>
+              <div class="code-row">
+                <span>--color-primary</span>
+                <button class="copy-btn" onclick="copyText('--color-primary')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on primary --color-on-primary #ffffff">
+            <div class="swatch" style="background-color: var(--color-on-primary, #ffffff);">
+              <span class="swatch-label">#ffffff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on primary</div>
+              <div class="token-path">color roles.on primary</div>
+              <div class="code-row">
+                <span>--color-on-primary</span>
+                <button class="copy-btn" onclick="copyText('--color-on-primary')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.primary container --color-primary-container #e8afff">
+            <div class="swatch" style="background-color: var(--color-primary-container, #e8afff);">
+              <span class="swatch-label">#e8afff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">primary container</div>
+              <div class="token-path">color roles.primary container</div>
+              <div class="code-row">
+                <span>--color-primary-container</span>
+                <button class="copy-btn" onclick="copyText('--color-primary-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on primary container --color-on-primary-container #611fa5">
+            <div class="swatch" style="background-color: var(--color-on-primary-container, #611fa5);">
+              <span class="swatch-label">#611fa5</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on primary container</div>
+              <div class="token-path">color roles.on primary container</div>
+              <div class="code-row">
+                <span>--color-on-primary-container</span>
+                <button class="copy-btn" onclick="copyText('--color-on-primary-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.secondary --color-secondary #6b567b">
+            <div class="swatch" style="background-color: var(--color-secondary, #6b567b);">
+              <span class="swatch-label">#6b567b</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">secondary</div>
+              <div class="token-path">color roles.secondary</div>
+              <div class="code-row">
+                <span>--color-secondary</span>
+                <button class="copy-btn" onclick="copyText('--color-secondary')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on secondary --color-on-secondary #ffffff">
+            <div class="swatch" style="background-color: var(--color-on-secondary, #ffffff);">
+              <span class="swatch-label">#ffffff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on secondary</div>
+              <div class="token-path">color roles.on secondary</div>
+              <div class="code-row">
+                <span>--color-on-secondary</span>
+                <button class="copy-btn" onclick="copyText('--color-on-secondary')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.secondary container --color-secondary-container #d0c1db">
+            <div class="swatch" style="background-color: var(--color-secondary-container, #d0c1db);">
+              <span class="swatch-label">#d0c1db</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">secondary container</div>
+              <div class="token-path">color roles.secondary container</div>
+              <div class="code-row">
+                <span>--color-secondary-container</span>
+                <button class="copy-btn" onclick="copyText('--color-secondary-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on secondary container --color-on-secondary-container #51405e">
+            <div class="swatch" style="background-color: var(--color-on-secondary-container, #51405e);">
+              <span class="swatch-label">#51405e</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on secondary container</div>
+              <div class="token-path">color roles.on secondary container</div>
+              <div class="code-row">
+                <span>--color-on-secondary-container</span>
+                <button class="copy-btn" onclick="copyText('--color-on-secondary-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.tertiary --color-tertiary #3c6185">
+            <div class="swatch" style="background-color: var(--color-tertiary, #3c6185);">
+              <span class="swatch-label">#3c6185</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">tertiary</div>
+              <div class="token-path">color roles.tertiary</div>
+              <div class="code-row">
+                <span>--color-tertiary</span>
+                <button class="copy-btn" onclick="copyText('--color-tertiary')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on tertiary --color-on-tertiary #ffffff">
+            <div class="swatch" style="background-color: var(--color-on-tertiary, #ffffff);">
+              <span class="swatch-label">#ffffff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on tertiary</div>
+              <div class="token-path">color roles.on tertiary</div>
+              <div class="code-row">
+                <span>--color-on-tertiary</span>
+                <button class="copy-btn" onclick="copyText('--color-on-tertiary')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.tertiary container --color-tertiary-container #b4c8e2">
+            <div class="swatch" style="background-color: var(--color-tertiary-container, #b4c8e2);">
+              <span class="swatch-label">#b4c8e2</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">tertiary container</div>
+              <div class="token-path">color roles.tertiary container</div>
+              <div class="code-row">
+                <span>--color-tertiary-container</span>
+                <button class="copy-btn" onclick="copyText('--color-tertiary-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on tertiary container --color-on-tertiary-container #2a4966">
+            <div class="swatch" style="background-color: var(--color-on-tertiary-container, #2a4966);">
+              <span class="swatch-label">#2a4966</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on tertiary container</div>
+              <div class="token-path">color roles.on tertiary container</div>
+              <div class="code-row">
+                <span>--color-on-tertiary-container</span>
+                <button class="copy-btn" onclick="copyText('--color-on-tertiary-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.neutral --color-neutral #47464c">
+            <div class="swatch" style="background-color: var(--color-neutral, #47464c);">
+              <span class="swatch-label">#47464c</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral</div>
+              <div class="token-path">color roles.neutral</div>
+              <div class="code-row">
+                <span>--color-neutral</span>
+                <button class="copy-btn" onclick="copyText('--color-neutral')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on neutral --color-on-neutral #ffffff">
+            <div class="swatch" style="background-color: var(--color-on-neutral, #ffffff);">
+              <span class="swatch-label">#ffffff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on neutral</div>
+              <div class="token-path">color roles.on neutral</div>
+              <div class="code-row">
+                <span>--color-on-neutral</span>
+                <button class="copy-btn" onclick="copyText('--color-on-neutral')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.neutral container --color-neutral-container #c7c6cb">
+            <div class="swatch" style="background-color: var(--color-neutral-container, #c7c6cb);">
+              <span class="swatch-label">#c7c6cb</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral container</div>
+              <div class="token-path">color roles.neutral container</div>
+              <div class="code-row">
+                <span>--color-neutral-container</span>
+                <button class="copy-btn" onclick="copyText('--color-neutral-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on neutral container --color-on-neutral-container #46454c">
+            <div class="swatch" style="background-color: var(--color-on-neutral-container, #46454c);">
+              <span class="swatch-label">#46454c</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on neutral container</div>
+              <div class="token-path">color roles.on neutral container</div>
+              <div class="code-row">
+                <span>--color-on-neutral-container</span>
+                <button class="copy-btn" onclick="copyText('--color-on-neutral-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.neutral variant --color-neutral-variant #5f5e62">
+            <div class="swatch" style="background-color: var(--color-neutral-variant, #5f5e62);">
+              <span class="swatch-label">#5f5e62</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral variant</div>
+              <div class="token-path">color roles.neutral variant</div>
+              <div class="code-row">
+                <span>--color-neutral-variant</span>
+                <button class="copy-btn" onclick="copyText('--color-neutral-variant')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on neutral variant --color-on-neutral-variant #ffffff">
+            <div class="swatch" style="background-color: var(--color-on-neutral-variant, #ffffff);">
+              <span class="swatch-label">#ffffff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on neutral variant</div>
+              <div class="token-path">color roles.on neutral variant</div>
+              <div class="code-row">
+                <span>--color-on-neutral-variant</span>
+                <button class="copy-btn" onclick="copyText('--color-on-neutral-variant')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.neutral variant container --color-neutral-variant-container #c7c6c9">
+            <div class="swatch" style="background-color: var(--color-neutral-variant-container, #c7c6c9);">
+              <span class="swatch-label">#c7c6c9</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral variant container</div>
+              <div class="token-path">color roles.neutral variant container</div>
+              <div class="code-row">
+                <span>--color-neutral-variant-container</span>
+                <button class="copy-btn" onclick="copyText('--color-neutral-variant-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on neutral variant container --color-on-neutral-variant-container #47464a">
+            <div class="swatch" style="background-color: var(--color-on-neutral-variant-container, #47464a);">
+              <span class="swatch-label">#47464a</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on neutral variant container</div>
+              <div class="token-path">color roles.on neutral variant container</div>
+              <div class="code-row">
+                <span>--color-on-neutral-variant-container</span>
+                <button class="copy-btn" onclick="copyText('--color-on-neutral-variant-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.error --color-error #ca0025">
+            <div class="swatch" style="background-color: var(--color-error, #ca0025);">
+              <span class="swatch-label">#ca0025</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">error</div>
+              <div class="token-path">color roles.error</div>
+              <div class="code-row">
+                <span>--color-error</span>
+                <button class="copy-btn" onclick="copyText('--color-error')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on error --color-on-error #ffffff">
+            <div class="swatch" style="background-color: var(--color-on-error, #ffffff);">
+              <span class="swatch-label">#ffffff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on error</div>
+              <div class="token-path">color roles.on error</div>
+              <div class="code-row">
+                <span>--color-on-error</span>
+                <button class="copy-btn" onclick="copyText('--color-on-error')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.error container --color-error-container #ffa29c">
+            <div class="swatch" style="background-color: var(--color-error-container, #ffa29c);">
+              <span class="swatch-label">#ffa29c</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">error container</div>
+              <div class="token-path">color roles.error container</div>
+              <div class="code-row">
+                <span>--color-error-container</span>
+                <button class="copy-btn" onclick="copyText('--color-error-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on error container --color-on-error-container #9e0018">
+            <div class="swatch" style="background-color: var(--color-on-error-container, #9e0018);">
+              <span class="swatch-label">#9e0018</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on error container</div>
+              <div class="token-path">color roles.on error container</div>
+              <div class="code-row">
+                <span>--color-on-error-container</span>
+                <button class="copy-btn" onclick="copyText('--color-on-error-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.success --color-success #006e35">
+            <div class="swatch" style="background-color: var(--color-success, #006e35);">
+              <span class="swatch-label">#006e35</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">success</div>
+              <div class="token-path">color roles.success</div>
+              <div class="code-row">
+                <span>--color-success</span>
+                <button class="copy-btn" onclick="copyText('--color-success')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on success --color-on-success #ffffff">
+            <div class="swatch" style="background-color: var(--color-on-success, #ffffff);">
+              <span class="swatch-label">#ffffff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on success</div>
+              <div class="token-path">color roles.on success</div>
+              <div class="code-row">
+                <span>--color-on-success</span>
+                <button class="copy-btn" onclick="copyText('--color-on-success')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.success container --color-success-container #99d4aa">
+            <div class="swatch" style="background-color: var(--color-success-container, #99d4aa);">
+              <span class="swatch-label">#99d4aa</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">success container</div>
+              <div class="token-path">color roles.success container</div>
+              <div class="code-row">
+                <span>--color-success-container</span>
+                <button class="copy-btn" onclick="copyText('--color-success-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on success container --color-on-success-container #005425">
+            <div class="swatch" style="background-color: var(--color-on-success-container, #005425);">
+              <span class="swatch-label">#005425</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on success container</div>
+              <div class="token-path">color roles.on success container</div>
+              <div class="code-row">
+                <span>--color-on-success-container</span>
+                <button class="copy-btn" onclick="copyText('--color-on-success-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.warning --color-warning #964900">
+            <div class="swatch" style="background-color: var(--color-warning, #964900);">
+              <span class="swatch-label">#964900</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">warning</div>
+              <div class="token-path">color roles.warning</div>
+              <div class="code-row">
+                <span>--color-warning</span>
+                <button class="copy-btn" onclick="copyText('--color-warning')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on warning --color-on-warning #ffffff">
+            <div class="swatch" style="background-color: var(--color-on-warning, #ffffff);">
+              <span class="swatch-label">#ffffff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on warning</div>
+              <div class="token-path">color roles.on warning</div>
+              <div class="code-row">
+                <span>--color-on-warning</span>
+                <button class="copy-btn" onclick="copyText('--color-on-warning')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.warning container --color-warning-container #fab987">
+            <div class="swatch" style="background-color: var(--color-warning-container, #fab987);">
+              <span class="swatch-label">#fab987</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">warning container</div>
+              <div class="token-path">color roles.warning container</div>
+              <div class="code-row">
+                <span>--color-warning-container</span>
+                <button class="copy-btn" onclick="copyText('--color-warning-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on warning container --color-on-warning-container #743500">
+            <div class="swatch" style="background-color: var(--color-on-warning-container, #743500);">
+              <span class="swatch-label">#743500</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on warning container</div>
+              <div class="token-path">color roles.on warning container</div>
+              <div class="code-row">
+                <span>--color-on-warning-container</span>
+                <button class="copy-btn" onclick="copyText('--color-on-warning-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.surface --color-surface #f9f9fa">
+            <div class="swatch" style="background-color: var(--color-surface, #f9f9fa);">
+              <span class="swatch-label">#f9f9fa</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">surface</div>
+              <div class="token-path">color roles.surface</div>
+              <div class="code-row">
+                <span>--color-surface</span>
+                <button class="copy-btn" onclick="copyText('--color-surface')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on-surface --color-on-surface #1c1b1d">
+            <div class="swatch" style="background-color: var(--color-on-surface, #1c1b1d);">
+              <span class="swatch-label">#1c1b1d</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on-surface</div>
+              <div class="token-path">color roles.on-surface</div>
+              <div class="code-row">
+                <span>--color-on-surface</span>
+                <button class="copy-btn" onclick="copyText('--color-on-surface')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.surface-container --color-surface-container #e2e2e5">
+            <div class="swatch" style="background-color: var(--color-surface-container, #e2e2e5);">
+              <span class="swatch-label">#e2e2e5</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">surface-container</div>
+              <div class="token-path">color roles.surface-container</div>
+              <div class="code-row">
+                <span>--color-surface-container</span>
+                <button class="copy-btn" onclick="copyText('--color-surface-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.on-surface-container --color-on-surface-container #303034">
+            <div class="swatch" style="background-color: var(--color-on-surface-container, #303034);">
+              <span class="swatch-label">#303034</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">on-surface-container</div>
+              <div class="token-path">color roles.on-surface-container</div>
+              <div class="code-row">
+                <span>--color-on-surface-container</span>
+                <button class="copy-btn" onclick="copyText('--color-on-surface-container')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.surface-dim --color-surface-dim #c7c6cb">
+            <div class="swatch" style="background-color: var(--color-surface-dim, #c7c6cb);">
+              <span class="swatch-label">#c7c6cb</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">surface-dim</div>
+              <div class="token-path">color roles.surface-dim</div>
+              <div class="code-row">
+                <span>--color-surface-dim</span>
+                <button class="copy-btn" onclick="copyText('--color-surface-dim')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.outline --color-outline #77767b">
+            <div class="swatch" style="background-color: var(--color-outline, #77767b);">
+              <span class="swatch-label">#77767b</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">outline</div>
+              <div class="token-path">color roles.outline</div>
+              <div class="code-row">
+                <span>--color-outline</span>
+                <button class="copy-btn" onclick="copyText('--color-outline')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="color roles.outline-variant --color-outline-variant #ababaf">
+            <div class="swatch" style="background-color: var(--color-outline-variant, #ababaf);">
+              <span class="swatch-label">#ababaf</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">outline-variant</div>
+              <div class="token-path">color roles.outline-variant</div>
+              <div class="code-row">
+                <span>--color-outline-variant</span>
+                <button class="copy-btn" onclick="copyText('--color-outline-variant')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+
+    <!-- Tab 2: Primitive Colors (Foundations) -->
+    <div id="tab-primitives" class="tab-content" style="display:none;">
+      <h2 class="section-title">🧱 Primitive Colors (Reference Foundational Palettes)</h2>
+      <div class="grid">
+        
+          <div class="card token-card" data-search="primitive colors.key colors group.primary key color --primitive-key-colors-group-primary-key-color #741bcd">
+            <div class="swatch" style="background-color: #741bcd;">
+              <span class="swatch-label">#741bcd</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">primary key color</div>
+              <div class="token-path">primitive colors.key colors group.primary key color</div>
+              <div class="code-row">
+                <span>--primitive-key-colors-group-primary-key-color</span>
+                <button class="copy-btn" onclick="copyText('--primitive-key-colors-group-primary-key-color')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.key colors group.secondary key color --primitive-key-colors-group-secondary-key-color #9f88b1">
+            <div class="swatch" style="background-color: #9f88b1;">
+              <span class="swatch-label">#9f88b1</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">secondary key color</div>
+              <div class="token-path">primitive colors.key colors group.secondary key color</div>
+              <div class="code-row">
+                <span>--primitive-key-colors-group-secondary-key-color</span>
+                <button class="copy-btn" onclick="copyText('--primitive-key-colors-group-secondary-key-color')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.key colors group.tertiary key color --primitive-key-colors-group-tertiary-key-color #537aa1">
+            <div class="swatch" style="background-color: #537aa1;">
+              <span class="swatch-label">#537aa1</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">tertiary key color</div>
+              <div class="token-path">primitive colors.key colors group.tertiary key color</div>
+              <div class="code-row">
+                <span>--primitive-key-colors-group-tertiary-key-color</span>
+                <button class="copy-btn" onclick="copyText('--primitive-key-colors-group-tertiary-key-color')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.key colors group.neutral key color --primitive-key-colors-group-neutral-key-color #46454c">
+            <div class="swatch" style="background-color: #46454c;">
+              <span class="swatch-label">#46454c</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral key color</div>
+              <div class="token-path">primitive colors.key colors group.neutral key color</div>
+              <div class="code-row">
+                <span>--primitive-key-colors-group-neutral-key-color</span>
+                <button class="copy-btn" onclick="copyText('--primitive-key-colors-group-neutral-key-color')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.key colors group.neutral variant key color --primitive-key-colors-group-neutral-variant-key-color #a4a3a8">
+            <div class="swatch" style="background-color: #a4a3a8;">
+              <span class="swatch-label">#a4a3a8</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral variant key color</div>
+              <div class="token-path">primitive colors.key colors group.neutral variant key color</div>
+              <div class="code-row">
+                <span>--primitive-key-colors-group-neutral-variant-key-color</span>
+                <button class="copy-btn" onclick="copyText('--primitive-key-colors-group-neutral-variant-key-color')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.key colors group.error key color --primitive-key-colors-group-error-key-color #fc1740">
+            <div class="swatch" style="background-color: #fc1740;">
+              <span class="swatch-label">#fc1740</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">error key color</div>
+              <div class="token-path">primitive colors.key colors group.error key color</div>
+              <div class="code-row">
+                <span>--primitive-key-colors-group-error-key-color</span>
+                <button class="copy-btn" onclick="copyText('--primitive-key-colors-group-error-key-color')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.key colors group.success key color --primitive-key-colors-group-success-key-color #1e9454">
+            <div class="swatch" style="background-color: #1e9454;">
+              <span class="swatch-label">#1e9454</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">success key color</div>
+              <div class="token-path">primitive colors.key colors group.success key color</div>
+              <div class="code-row">
+                <span>--primitive-key-colors-group-success-key-color</span>
+                <button class="copy-btn" onclick="copyText('--primitive-key-colors-group-success-key-color')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.key colors group.warning key color --primitive-key-colors-group-warning-key-color #f2913c">
+            <div class="swatch" style="background-color: #f2913c;">
+              <span class="swatch-label">#f2913c</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">warning key color</div>
+              <div class="token-path">primitive colors.key colors group.warning key color</div>
+              <div class="code-row">
+                <span>--primitive-key-colors-group-warning-key-color</span>
+                <button class="copy-btn" onclick="copyText('--primitive-key-colors-group-warning-key-color')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.primary color palette.primary 0 --primitive-primary-color-palette-primary-0 #000000">
+            <div class="swatch" style="background-color: #000000;">
+              <span class="swatch-label">#000000</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">primary 0</div>
+              <div class="token-path">primitive colors.primary color palette.primary 0</div>
+              <div class="code-row">
+                <span>--primitive-primary-color-palette-primary-0</span>
+                <button class="copy-btn" onclick="copyText('--primitive-primary-color-palette-primary-0')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.primary color palette.primary10 --primitive-primary-color-palette-primary10 #26113a">
+            <div class="swatch" style="background-color: #26113a;">
+              <span class="swatch-label">#26113a</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">primary10</div>
+              <div class="token-path">primitive colors.primary color palette.primary10</div>
+              <div class="code-row">
+                <span>--primitive-primary-color-palette-primary10</span>
+                <button class="copy-btn" onclick="copyText('--primitive-primary-color-palette-primary10')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.primary color palette.primary20 --primitive-primary-color-palette-primary20 #431771">
+            <div class="swatch" style="background-color: #431771;">
+              <span class="swatch-label">#431771</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">primary20</div>
+              <div class="token-path">primitive colors.primary color palette.primary20</div>
+              <div class="code-row">
+                <span>--primitive-primary-color-palette-primary20</span>
+                <button class="copy-btn" onclick="copyText('--primitive-primary-color-palette-primary20')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.primary color palette.primary30 --primitive-primary-color-palette-primary30 #611fa5">
+            <div class="swatch" style="background-color: #611fa5;">
+              <span class="swatch-label">#611fa5</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">primary30</div>
+              <div class="token-path">primitive colors.primary color palette.primary30</div>
+              <div class="code-row">
+                <span>--primitive-primary-color-palette-primary30</span>
+                <button class="copy-btn" onclick="copyText('--primitive-primary-color-palette-primary30')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.primary color palette.primary40 --primitive-primary-color-palette-primary40 #741bcd">
+            <div class="swatch" style="background-color: #741bcd;">
+              <span class="swatch-label">#741bcd</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">primary40</div>
+              <div class="token-path">primitive colors.primary color palette.primary40</div>
+              <div class="code-row">
+                <span>--primitive-primary-color-palette-primary40</span>
+                <button class="copy-btn" onclick="copyText('--primitive-primary-color-palette-primary40')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.primary color palette.primary50 --primitive-primary-color-palette-primary50 #802ed3">
+            <div class="swatch" style="background-color: #802ed3;">
+              <span class="swatch-label">#802ed3</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">primary50</div>
+              <div class="token-path">primitive colors.primary color palette.primary50</div>
+              <div class="code-row">
+                <span>--primitive-primary-color-palette-primary50</span>
+                <button class="copy-btn" onclick="copyText('--primitive-primary-color-palette-primary50')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.primary color palette.primary60 --primitive-primary-color-palette-primary60 #9e47f6">
+            <div class="swatch" style="background-color: #9e47f6;">
+              <span class="swatch-label">#9e47f6</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">primary60</div>
+              <div class="token-path">primitive colors.primary color palette.primary60</div>
+              <div class="code-row">
+                <span>--primitive-primary-color-palette-primary60</span>
+                <button class="copy-btn" onclick="copyText('--primitive-primary-color-palette-primary60')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.primary color palette.primary70 --primitive-primary-color-palette-primary70 #bb66ff">
+            <div class="swatch" style="background-color: #bb66ff;">
+              <span class="swatch-label">#bb66ff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">primary70</div>
+              <div class="token-path">primitive colors.primary color palette.primary70</div>
+              <div class="code-row">
+                <span>--primitive-primary-color-palette-primary70</span>
+                <button class="copy-btn" onclick="copyText('--primitive-primary-color-palette-primary70')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.primary color palette.primary80 --primitive-primary-color-palette-primary80 #d489ff">
+            <div class="swatch" style="background-color: #d489ff;">
+              <span class="swatch-label">#d489ff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">primary80</div>
+              <div class="token-path">primitive colors.primary color palette.primary80</div>
+              <div class="code-row">
+                <span>--primitive-primary-color-palette-primary80</span>
+                <button class="copy-btn" onclick="copyText('--primitive-primary-color-palette-primary80')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.primary color palette.primary90 --primitive-primary-color-palette-primary90 #e8afff">
+            <div class="swatch" style="background-color: #e8afff;">
+              <span class="swatch-label">#e8afff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">primary90</div>
+              <div class="token-path">primitive colors.primary color palette.primary90</div>
+              <div class="code-row">
+                <span>--primitive-primary-color-palette-primary90</span>
+                <button class="copy-btn" onclick="copyText('--primitive-primary-color-palette-primary90')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.primary color palette.primary98 --primitive-primary-color-palette-primary98 #fbebff">
+            <div class="swatch" style="background-color: #fbebff;">
+              <span class="swatch-label">#fbebff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">primary98</div>
+              <div class="token-path">primitive colors.primary color palette.primary98</div>
+              <div class="code-row">
+                <span>--primitive-primary-color-palette-primary98</span>
+                <button class="copy-btn" onclick="copyText('--primitive-primary-color-palette-primary98')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.primary color palette.primary99 --primitive-primary-color-palette-primary99 #fef7ff">
+            <div class="swatch" style="background-color: #fef7ff;">
+              <span class="swatch-label">#fef7ff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">primary99</div>
+              <div class="token-path">primitive colors.primary color palette.primary99</div>
+              <div class="code-row">
+                <span>--primitive-primary-color-palette-primary99</span>
+                <button class="copy-btn" onclick="copyText('--primitive-primary-color-palette-primary99')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.primary color palette.primary100 --primitive-primary-color-palette-primary100 #ffffff">
+            <div class="swatch" style="background-color: #ffffff;">
+              <span class="swatch-label">#ffffff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">primary100</div>
+              <div class="token-path">primitive colors.primary color palette.primary100</div>
+              <div class="code-row">
+                <span>--primitive-primary-color-palette-primary100</span>
+                <button class="copy-btn" onclick="copyText('--primitive-primary-color-palette-primary100')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.primary color palette.primary95 --primitive-primary-color-palette-primary95 #f6d7ff">
+            <div class="swatch" style="background-color: #f6d7ff;">
+              <span class="swatch-label">#f6d7ff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">primary95</div>
+              <div class="token-path">primitive colors.primary color palette.primary95</div>
+              <div class="code-row">
+                <span>--primitive-primary-color-palette-primary95</span>
+                <button class="copy-btn" onclick="copyText('--primitive-primary-color-palette-primary95')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.secondary color palette.secondary0 --primitive-secondary-color-palette-secondary0 #000000">
+            <div class="swatch" style="background-color: #000000;">
+              <span class="swatch-label">#000000</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">secondary0</div>
+              <div class="token-path">primitive colors.secondary color palette.secondary0</div>
+              <div class="code-row">
+                <span>--primitive-secondary-color-palette-secondary0</span>
+                <button class="copy-btn" onclick="copyText('--primitive-secondary-color-palette-secondary0')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.secondary color palette.secondary10 --primitive-secondary-color-palette-secondary10 #1f1923">
+            <div class="swatch" style="background-color: #1f1923;">
+              <span class="swatch-label">#1f1923</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">secondary10</div>
+              <div class="token-path">primitive colors.secondary color palette.secondary10</div>
+              <div class="code-row">
+                <span>--primitive-secondary-color-palette-secondary10</span>
+                <button class="copy-btn" onclick="copyText('--primitive-secondary-color-palette-secondary10')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.secondary color palette.secondary20 --primitive-secondary-color-palette-secondary20 #372c40">
+            <div class="swatch" style="background-color: #372c40;">
+              <span class="swatch-label">#372c40</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">secondary20</div>
+              <div class="token-path">primitive colors.secondary color palette.secondary20</div>
+              <div class="code-row">
+                <span>--primitive-secondary-color-palette-secondary20</span>
+                <button class="copy-btn" onclick="copyText('--primitive-secondary-color-palette-secondary20')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.secondary color palette.secondary30 --primitive-secondary-color-palette-secondary30 #51405e">
+            <div class="swatch" style="background-color: #51405e;">
+              <span class="swatch-label">#51405e</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">secondary30</div>
+              <div class="token-path">primitive colors.secondary color palette.secondary30</div>
+              <div class="code-row">
+                <span>--primitive-secondary-color-palette-secondary30</span>
+                <button class="copy-btn" onclick="copyText('--primitive-secondary-color-palette-secondary30')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.secondary color palette.secondary40 --primitive-secondary-color-palette-secondary40 #6b567b">
+            <div class="swatch" style="background-color: #6b567b;">
+              <span class="swatch-label">#6b567b</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">secondary40</div>
+              <div class="token-path">primitive colors.secondary color palette.secondary40</div>
+              <div class="code-row">
+                <span>--primitive-secondary-color-palette-secondary40</span>
+                <button class="copy-btn" onclick="copyText('--primitive-secondary-color-palette-secondary40')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.secondary color palette.secondary50 --primitive-secondary-color-palette-secondary50 #856e96">
+            <div class="swatch" style="background-color: #856e96;">
+              <span class="swatch-label">#856e96</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">secondary50</div>
+              <div class="token-path">primitive colors.secondary color palette.secondary50</div>
+              <div class="code-row">
+                <span>--primitive-secondary-color-palette-secondary50</span>
+                <button class="copy-btn" onclick="copyText('--primitive-secondary-color-palette-secondary50')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.secondary color palette.secondary60 --primitive-secondary-color-palette-secondary60 #9f88b1">
+            <div class="swatch" style="background-color: #9f88b1;">
+              <span class="swatch-label">#9f88b1</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">secondary60</div>
+              <div class="token-path">primitive colors.secondary color palette.secondary60</div>
+              <div class="code-row">
+                <span>--primitive-secondary-color-palette-secondary60</span>
+                <button class="copy-btn" onclick="copyText('--primitive-secondary-color-palette-secondary60')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.secondary color palette.secondary70 --primitive-secondary-color-palette-secondary70 #9e88af">
+            <div class="swatch" style="background-color: #9e88af;">
+              <span class="swatch-label">#9e88af</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">secondary70</div>
+              <div class="token-path">primitive colors.secondary color palette.secondary70</div>
+              <div class="code-row">
+                <span>--primitive-secondary-color-palette-secondary70</span>
+                <button class="copy-btn" onclick="copyText('--primitive-secondary-color-palette-secondary70')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.secondary color palette.secondary80 --primitive-secondary-color-palette-secondary80 #b7a4c6">
+            <div class="swatch" style="background-color: #b7a4c6;">
+              <span class="swatch-label">#b7a4c6</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">secondary80</div>
+              <div class="token-path">primitive colors.secondary color palette.secondary80</div>
+              <div class="code-row">
+                <span>--primitive-secondary-color-palette-secondary80</span>
+                <button class="copy-btn" onclick="copyText('--primitive-secondary-color-palette-secondary80')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.secondary color palette.secondary90 --primitive-secondary-color-palette-secondary90 #d0c1db">
+            <div class="swatch" style="background-color: #d0c1db;">
+              <span class="swatch-label">#d0c1db</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">secondary90</div>
+              <div class="token-path">primitive colors.secondary color palette.secondary90</div>
+              <div class="code-row">
+                <span>--primitive-secondary-color-palette-secondary90</span>
+                <button class="copy-btn" onclick="copyText('--primitive-secondary-color-palette-secondary90')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.secondary color palette.secondary95 --primitive-secondary-color-palette-secondary95 #e8e0ed">
+            <div class="swatch" style="background-color: #e8e0ed;">
+              <span class="swatch-label">#e8e0ed</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">secondary95</div>
+              <div class="token-path">primitive colors.secondary color palette.secondary95</div>
+              <div class="code-row">
+                <span>--primitive-secondary-color-palette-secondary95</span>
+                <button class="copy-btn" onclick="copyText('--primitive-secondary-color-palette-secondary95')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.secondary color palette.secondary98 --primitive-secondary-color-palette-secondary98 #f3eff6">
+            <div class="swatch" style="background-color: #f3eff6;">
+              <span class="swatch-label">#f3eff6</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">secondary98</div>
+              <div class="token-path">primitive colors.secondary color palette.secondary98</div>
+              <div class="code-row">
+                <span>--primitive-secondary-color-palette-secondary98</span>
+                <button class="copy-btn" onclick="copyText('--primitive-secondary-color-palette-secondary98')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.secondary color palette.secondary99 --primitive-secondary-color-palette-secondary99 #faf9fb">
+            <div class="swatch" style="background-color: #faf9fb;">
+              <span class="swatch-label">#faf9fb</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">secondary99</div>
+              <div class="token-path">primitive colors.secondary color palette.secondary99</div>
+              <div class="code-row">
+                <span>--primitive-secondary-color-palette-secondary99</span>
+                <button class="copy-btn" onclick="copyText('--primitive-secondary-color-palette-secondary99')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.secondary color palette.secondary100 --primitive-secondary-color-palette-secondary100 #ffffff">
+            <div class="swatch" style="background-color: #ffffff;">
+              <span class="swatch-label">#ffffff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">secondary100</div>
+              <div class="token-path">primitive colors.secondary color palette.secondary100</div>
+              <div class="code-row">
+                <span>--primitive-secondary-color-palette-secondary100</span>
+                <button class="copy-btn" onclick="copyText('--primitive-secondary-color-palette-secondary100')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.tertiary color palette.tertiary0 --primitive-tertiary-color-palette-tertiary0 #000000">
+            <div class="swatch" style="background-color: #000000;">
+              <span class="swatch-label">#000000</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">tertiary0</div>
+              <div class="token-path">primitive colors.tertiary color palette.tertiary0</div>
+              <div class="code-row">
+                <span>--primitive-tertiary-color-palette-tertiary0</span>
+                <button class="copy-btn" onclick="copyText('--primitive-tertiary-color-palette-tertiary0')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.tertiary color palette.tertiary10 --primitive-tertiary-color-palette-tertiary10 #141c26">
+            <div class="swatch" style="background-color: #141c26;">
+              <span class="swatch-label">#141c26</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">tertiary10</div>
+              <div class="token-path">primitive colors.tertiary color palette.tertiary10</div>
+              <div class="code-row">
+                <span>--primitive-tertiary-color-palette-tertiary10</span>
+                <button class="copy-btn" onclick="copyText('--primitive-tertiary-color-palette-tertiary10')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.tertiary color palette.tertiary20 --primitive-tertiary-color-palette-tertiary20 #1e3246">
+            <div class="swatch" style="background-color: #1e3246;">
+              <span class="swatch-label">#1e3246</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">tertiary20</div>
+              <div class="token-path">primitive colors.tertiary color palette.tertiary20</div>
+              <div class="code-row">
+                <span>--primitive-tertiary-color-palette-tertiary20</span>
+                <button class="copy-btn" onclick="copyText('--primitive-tertiary-color-palette-tertiary20')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.tertiary color palette.tertiary30 --primitive-tertiary-color-palette-tertiary30 #2a4966">
+            <div class="swatch" style="background-color: #2a4966;">
+              <span class="swatch-label">#2a4966</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">tertiary30</div>
+              <div class="token-path">primitive colors.tertiary color palette.tertiary30</div>
+              <div class="code-row">
+                <span>--primitive-tertiary-color-palette-tertiary30</span>
+                <button class="copy-btn" onclick="copyText('--primitive-tertiary-color-palette-tertiary30')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.tertiary color palette.tertiary40 --primitive-tertiary-color-palette-tertiary40 #3c6185">
+            <div class="swatch" style="background-color: #3c6185;">
+              <span class="swatch-label">#3c6185</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">tertiary40</div>
+              <div class="token-path">primitive colors.tertiary color palette.tertiary40</div>
+              <div class="code-row">
+                <span>--primitive-tertiary-color-palette-tertiary40</span>
+                <button class="copy-btn" onclick="copyText('--primitive-tertiary-color-palette-tertiary40')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.tertiary color palette.tertiary50 --primitive-tertiary-color-palette-tertiary50 #4271a0">
+            <div class="swatch" style="background-color: #4271a0;">
+              <span class="swatch-label">#4271a0</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">tertiary50</div>
+              <div class="token-path">primitive colors.tertiary color palette.tertiary50</div>
+              <div class="code-row">
+                <span>--primitive-tertiary-color-palette-tertiary50</span>
+                <button class="copy-btn" onclick="copyText('--primitive-tertiary-color-palette-tertiary50')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.tertiary color palette.tertiary60 --primitive-tertiary-color-palette-tertiary60 #537aa1">
+            <div class="swatch" style="background-color: #537aa1;">
+              <span class="swatch-label">#537aa1</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">tertiary60</div>
+              <div class="token-path">primitive colors.tertiary color palette.tertiary60</div>
+              <div class="code-row">
+                <span>--primitive-tertiary-color-palette-tertiary60</span>
+                <button class="copy-btn" onclick="copyText('--primitive-tertiary-color-palette-tertiary60')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.tertiary color palette.tertiary70 --primitive-tertiary-color-palette-tertiary70 #7094ba">
+            <div class="swatch" style="background-color: #7094ba;">
+              <span class="swatch-label">#7094ba</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">tertiary70</div>
+              <div class="token-path">primitive colors.tertiary color palette.tertiary70</div>
+              <div class="code-row">
+                <span>--primitive-tertiary-color-palette-tertiary70</span>
+                <button class="copy-btn" onclick="copyText('--primitive-tertiary-color-palette-tertiary70')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.tertiary color palette.tertiary80 --primitive-tertiary-color-palette-tertiary80 #91aed0">
+            <div class="swatch" style="background-color: #91aed0;">
+              <span class="swatch-label">#91aed0</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">tertiary80</div>
+              <div class="token-path">primitive colors.tertiary color palette.tertiary80</div>
+              <div class="code-row">
+                <span>--primitive-tertiary-color-palette-tertiary80</span>
+                <button class="copy-btn" onclick="copyText('--primitive-tertiary-color-palette-tertiary80')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.tertiary color palette.tertiary90 --primitive-tertiary-color-palette-tertiary90 #b4c8e2">
+            <div class="swatch" style="background-color: #b4c8e2;">
+              <span class="swatch-label">#b4c8e2</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">tertiary90</div>
+              <div class="token-path">primitive colors.tertiary color palette.tertiary90</div>
+              <div class="code-row">
+                <span>--primitive-tertiary-color-palette-tertiary90</span>
+                <button class="copy-btn" onclick="copyText('--primitive-tertiary-color-palette-tertiary90')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.tertiary color palette.tertiary95 --primitive-tertiary-color-palette-tertiary95 #d9e3f1">
+            <div class="swatch" style="background-color: #d9e3f1;">
+              <span class="swatch-label">#d9e3f1</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">tertiary95</div>
+              <div class="token-path">primitive colors.tertiary color palette.tertiary95</div>
+              <div class="code-row">
+                <span>--primitive-tertiary-color-palette-tertiary95</span>
+                <button class="copy-btn" onclick="copyText('--primitive-tertiary-color-palette-tertiary95')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.tertiary color palette.tertiary98 --primitive-tertiary-color-palette-tertiary98 #ecf1f8">
+            <div class="swatch" style="background-color: #ecf1f8;">
+              <span class="swatch-label">#ecf1f8</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">tertiary98</div>
+              <div class="token-path">primitive colors.tertiary color palette.tertiary98</div>
+              <div class="code-row">
+                <span>--primitive-tertiary-color-palette-tertiary98</span>
+                <button class="copy-btn" onclick="copyText('--primitive-tertiary-color-palette-tertiary98')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.tertiary color palette.tertiary99 --primitive-tertiary-color-palette-tertiary99 #f7f9fc">
+            <div class="swatch" style="background-color: #f7f9fc;">
+              <span class="swatch-label">#f7f9fc</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">tertiary99</div>
+              <div class="token-path">primitive colors.tertiary color palette.tertiary99</div>
+              <div class="code-row">
+                <span>--primitive-tertiary-color-palette-tertiary99</span>
+                <button class="copy-btn" onclick="copyText('--primitive-tertiary-color-palette-tertiary99')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.tertiary color palette.tertiary100 --primitive-tertiary-color-palette-tertiary100 #ffffff">
+            <div class="swatch" style="background-color: #ffffff;">
+              <span class="swatch-label">#ffffff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">tertiary100</div>
+              <div class="token-path">primitive colors.tertiary color palette.tertiary100</div>
+              <div class="code-row">
+                <span>--primitive-tertiary-color-palette-tertiary100</span>
+                <button class="copy-btn" onclick="copyText('--primitive-tertiary-color-palette-tertiary100')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral color palette.neutral0 --primitive-neutral-color-palette-neutral0 #000000">
+            <div class="swatch" style="background-color: #000000;">
+              <span class="swatch-label">#000000</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral0</div>
+              <div class="token-path">primitive colors.neutral color palette.neutral0</div>
+              <div class="code-row">
+                <span>--primitive-neutral-color-palette-neutral0</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-color-palette-neutral0')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral color palette.neutral10 --primitive-neutral-color-palette-neutral10 #1c1b1d">
+            <div class="swatch" style="background-color: #1c1b1d;">
+              <span class="swatch-label">#1c1b1d</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral10</div>
+              <div class="token-path">primitive colors.neutral color palette.neutral10</div>
+              <div class="code-row">
+                <span>--primitive-neutral-color-palette-neutral10</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-color-palette-neutral10')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral color palette.neutral20 --primitive-neutral-color-palette-neutral20 #303034">
+            <div class="swatch" style="background-color: #303034;">
+              <span class="swatch-label">#303034</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral20</div>
+              <div class="token-path">primitive colors.neutral color palette.neutral20</div>
+              <div class="code-row">
+                <span>--primitive-neutral-color-palette-neutral20</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-color-palette-neutral20')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral color palette.neutral30 --primitive-neutral-color-palette-neutral30 #46454c">
+            <div class="swatch" style="background-color: #46454c;">
+              <span class="swatch-label">#46454c</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral30</div>
+              <div class="token-path">primitive colors.neutral color palette.neutral30</div>
+              <div class="code-row">
+                <span>--primitive-neutral-color-palette-neutral30</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-color-palette-neutral30')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral color palette.neutral40 --primitive-neutral-color-palette-neutral40 #47464c">
+            <div class="swatch" style="background-color: #47464c;">
+              <span class="swatch-label">#47464c</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral40</div>
+              <div class="token-path">primitive colors.neutral color palette.neutral40</div>
+              <div class="code-row">
+                <span>--primitive-neutral-color-palette-neutral40</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-color-palette-neutral40')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral color palette.neutral50 --primitive-neutral-color-palette-neutral50 #5f5d64">
+            <div class="swatch" style="background-color: #5f5d64;">
+              <span class="swatch-label">#5f5d64</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral50</div>
+              <div class="token-path">primitive colors.neutral color palette.neutral50</div>
+              <div class="code-row">
+                <span>--primitive-neutral-color-palette-neutral50</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-color-palette-neutral50')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral color palette.neutral60 --primitive-neutral-color-palette-neutral60 #77767e">
+            <div class="swatch" style="background-color: #77767e;">
+              <span class="swatch-label">#77767e</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral60</div>
+              <div class="token-path">primitive colors.neutral color palette.neutral60</div>
+              <div class="code-row">
+                <span>--primitive-neutral-color-palette-neutral60</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-color-palette-neutral60')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral color palette.neutral70 --primitive-neutral-color-palette-neutral70 #919097">
+            <div class="swatch" style="background-color: #919097;">
+              <span class="swatch-label">#919097</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral70</div>
+              <div class="token-path">primitive colors.neutral color palette.neutral70</div>
+              <div class="code-row">
+                <span>--primitive-neutral-color-palette-neutral70</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-color-palette-neutral70')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral color palette.neutral80 --primitive-neutral-color-palette-neutral80 #abaab1">
+            <div class="swatch" style="background-color: #abaab1;">
+              <span class="swatch-label">#abaab1</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral80</div>
+              <div class="token-path">primitive colors.neutral color palette.neutral80</div>
+              <div class="code-row">
+                <span>--primitive-neutral-color-palette-neutral80</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-color-palette-neutral80')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral color palette.neutral90 --primitive-neutral-color-palette-neutral90 #c7c6cb">
+            <div class="swatch" style="background-color: #c7c6cb;">
+              <span class="swatch-label">#c7c6cb</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral90</div>
+              <div class="token-path">primitive colors.neutral color palette.neutral90</div>
+              <div class="code-row">
+                <span>--primitive-neutral-color-palette-neutral90</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-color-palette-neutral90')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral color palette.neutral95 --primitive-neutral-color-palette-neutral95 #e2e2e5">
+            <div class="swatch" style="background-color: #e2e2e5;">
+              <span class="swatch-label">#e2e2e5</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral95</div>
+              <div class="token-path">primitive colors.neutral color palette.neutral95</div>
+              <div class="code-row">
+                <span>--primitive-neutral-color-palette-neutral95</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-color-palette-neutral95')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral color palette.neutral98 --primitive-neutral-color-palette-neutral98 #f1f0f2">
+            <div class="swatch" style="background-color: #f1f0f2;">
+              <span class="swatch-label">#f1f0f2</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral98</div>
+              <div class="token-path">primitive colors.neutral color palette.neutral98</div>
+              <div class="code-row">
+                <span>--primitive-neutral-color-palette-neutral98</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-color-palette-neutral98')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral color palette.neutral99 --primitive-neutral-color-palette-neutral99 #f9f9fa">
+            <div class="swatch" style="background-color: #f9f9fa;">
+              <span class="swatch-label">#f9f9fa</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral99</div>
+              <div class="token-path">primitive colors.neutral color palette.neutral99</div>
+              <div class="code-row">
+                <span>--primitive-neutral-color-palette-neutral99</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-color-palette-neutral99')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral color palette.neutral100 --primitive-neutral-color-palette-neutral100 #ffffff">
+            <div class="swatch" style="background-color: #ffffff;">
+              <span class="swatch-label">#ffffff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral100</div>
+              <div class="token-path">primitive colors.neutral color palette.neutral100</div>
+              <div class="code-row">
+                <span>--primitive-neutral-color-palette-neutral100</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-color-palette-neutral100')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral variant color palette.neutral variant 0 --primitive-neutral-variant-color-palette-neutral-variant-0 #000000">
+            <div class="swatch" style="background-color: #000000;">
+              <span class="swatch-label">#000000</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral variant 0</div>
+              <div class="token-path">primitive colors.neutral variant color palette.neutral variant 0</div>
+              <div class="code-row">
+                <span>--primitive-neutral-variant-color-palette-neutral-variant-0</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-variant-color-palette-neutral-variant-0')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral variant color palette.neutral variant 10 --primitive-neutral-variant-color-palette-neutral-variant-10 #1c1b1c">
+            <div class="swatch" style="background-color: #1c1b1c;">
+              <span class="swatch-label">#1c1b1c</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral variant 10</div>
+              <div class="token-path">primitive colors.neutral variant color palette.neutral variant 10</div>
+              <div class="code-row">
+                <span>--primitive-neutral-variant-color-palette-neutral-variant-10</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-variant-color-palette-neutral-variant-10')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral variant color palette.neutral variant 20 --primitive-neutral-variant-color-palette-neutral-variant-20 #303032">
+            <div class="swatch" style="background-color: #303032;">
+              <span class="swatch-label">#303032</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral variant 20</div>
+              <div class="token-path">primitive colors.neutral variant color palette.neutral variant 20</div>
+              <div class="code-row">
+                <span>--primitive-neutral-variant-color-palette-neutral-variant-20</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-variant-color-palette-neutral-variant-20')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral variant color palette.neutral variant 30 --primitive-neutral-variant-color-palette-neutral-variant-30 #47464a">
+            <div class="swatch" style="background-color: #47464a;">
+              <span class="swatch-label">#47464a</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral variant 30</div>
+              <div class="token-path">primitive colors.neutral variant color palette.neutral variant 30</div>
+              <div class="code-row">
+                <span>--primitive-neutral-variant-color-palette-neutral-variant-30</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-variant-color-palette-neutral-variant-30')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral variant color palette.neutral variant 40 --primitive-neutral-variant-color-palette-neutral-variant-40 #5f5e62">
+            <div class="swatch" style="background-color: #5f5e62;">
+              <span class="swatch-label">#5f5e62</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral variant 40</div>
+              <div class="token-path">primitive colors.neutral variant color palette.neutral variant 40</div>
+              <div class="code-row">
+                <span>--primitive-neutral-variant-color-palette-neutral-variant-40</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-variant-color-palette-neutral-variant-40')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral variant color palette.neutral variant 50 --primitive-neutral-variant-color-palette-neutral-variant-50 #77767b">
+            <div class="swatch" style="background-color: #77767b;">
+              <span class="swatch-label">#77767b</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral variant 50</div>
+              <div class="token-path">primitive colors.neutral variant color palette.neutral variant 50</div>
+              <div class="code-row">
+                <span>--primitive-neutral-variant-color-palette-neutral-variant-50</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-variant-color-palette-neutral-variant-50')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral variant color palette.neutral variant 60 --primitive-neutral-variant-color-palette-neutral-variant-60 #919095">
+            <div class="swatch" style="background-color: #919095;">
+              <span class="swatch-label">#919095</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral variant 60</div>
+              <div class="token-path">primitive colors.neutral variant color palette.neutral variant 60</div>
+              <div class="code-row">
+                <span>--primitive-neutral-variant-color-palette-neutral-variant-60</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-variant-color-palette-neutral-variant-60')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral variant color palette.neutral variant 70 --primitive-neutral-variant-color-palette-neutral-variant-70 #a4a3a8">
+            <div class="swatch" style="background-color: #a4a3a8;">
+              <span class="swatch-label">#a4a3a8</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral variant 70</div>
+              <div class="token-path">primitive colors.neutral variant color palette.neutral variant 70</div>
+              <div class="code-row">
+                <span>--primitive-neutral-variant-color-palette-neutral-variant-70</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-variant-color-palette-neutral-variant-70')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral variant color palette.neutral variant 80 --primitive-neutral-variant-color-palette-neutral-variant-80 #ababaf">
+            <div class="swatch" style="background-color: #ababaf;">
+              <span class="swatch-label">#ababaf</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral variant 80</div>
+              <div class="token-path">primitive colors.neutral variant color palette.neutral variant 80</div>
+              <div class="code-row">
+                <span>--primitive-neutral-variant-color-palette-neutral-variant-80</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-variant-color-palette-neutral-variant-80')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral variant color palette.neutral variant 90 --primitive-neutral-variant-color-palette-neutral-variant-90 #c7c6c9">
+            <div class="swatch" style="background-color: #c7c6c9;">
+              <span class="swatch-label">#c7c6c9</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral variant 90</div>
+              <div class="token-path">primitive colors.neutral variant color palette.neutral variant 90</div>
+              <div class="code-row">
+                <span>--primitive-neutral-variant-color-palette-neutral-variant-90</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-variant-color-palette-neutral-variant-90')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral variant color palette.neutral variant 95 --primitive-neutral-variant-color-palette-neutral-variant-95 #e2e2e4">
+            <div class="swatch" style="background-color: #e2e2e4;">
+              <span class="swatch-label">#e2e2e4</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral variant 95</div>
+              <div class="token-path">primitive colors.neutral variant color palette.neutral variant 95</div>
+              <div class="code-row">
+                <span>--primitive-neutral-variant-color-palette-neutral-variant-95</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-variant-color-palette-neutral-variant-95')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral variant color palette.neutral variant 98 --primitive-neutral-variant-color-palette-neutral-variant-98 #f1f0f1">
+            <div class="swatch" style="background-color: #f1f0f1;">
+              <span class="swatch-label">#f1f0f1</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral variant 98</div>
+              <div class="token-path">primitive colors.neutral variant color palette.neutral variant 98</div>
+              <div class="code-row">
+                <span>--primitive-neutral-variant-color-palette-neutral-variant-98</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-variant-color-palette-neutral-variant-98')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral variant color palette.neutral variant 99 --primitive-neutral-variant-color-palette-neutral-variant-99 #f9f9fa">
+            <div class="swatch" style="background-color: #f9f9fa;">
+              <span class="swatch-label">#f9f9fa</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral variant 99</div>
+              <div class="token-path">primitive colors.neutral variant color palette.neutral variant 99</div>
+              <div class="code-row">
+                <span>--primitive-neutral-variant-color-palette-neutral-variant-99</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-variant-color-palette-neutral-variant-99')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.neutral variant color palette.neutral variant 100 --primitive-neutral-variant-color-palette-neutral-variant-100 #ffffff">
+            <div class="swatch" style="background-color: #ffffff;">
+              <span class="swatch-label">#ffffff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">neutral variant 100</div>
+              <div class="token-path">primitive colors.neutral variant color palette.neutral variant 100</div>
+              <div class="code-row">
+                <span>--primitive-neutral-variant-color-palette-neutral-variant-100</span>
+                <button class="copy-btn" onclick="copyText('--primitive-neutral-variant-color-palette-neutral-variant-100')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.error color palette.error 0 --primitive-error-color-palette-error-0 #000000">
+            <div class="swatch" style="background-color: #000000;">
+              <span class="swatch-label">#000000</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">error 0</div>
+              <div class="token-path">primitive colors.error color palette.error 0</div>
+              <div class="code-row">
+                <span>--primitive-error-color-palette-error-0</span>
+                <button class="copy-btn" onclick="copyText('--primitive-error-color-palette-error-0')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.error color palette.error10 --primitive-error-color-palette-error10 #3b0807">
+            <div class="swatch" style="background-color: #3b0807;">
+              <span class="swatch-label">#3b0807</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">error10</div>
+              <div class="token-path">primitive colors.error color palette.error10</div>
+              <div class="code-row">
+                <span>--primitive-error-color-palette-error10</span>
+                <button class="copy-btn" onclick="copyText('--primitive-error-color-palette-error10')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.error color palette.error20 --primitive-error-color-palette-error20 #6d0010">
+            <div class="swatch" style="background-color: #6d0010;">
+              <span class="swatch-label">#6d0010</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">error20</div>
+              <div class="token-path">primitive colors.error color palette.error20</div>
+              <div class="code-row">
+                <span>--primitive-error-color-palette-error20</span>
+                <button class="copy-btn" onclick="copyText('--primitive-error-color-palette-error20')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.error color palette.error30 --primitive-error-color-palette-error30 #9e0018">
+            <div class="swatch" style="background-color: #9e0018;">
+              <span class="swatch-label">#9e0018</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">error30</div>
+              <div class="token-path">primitive colors.error color palette.error30</div>
+              <div class="code-row">
+                <span>--primitive-error-color-palette-error30</span>
+                <button class="copy-btn" onclick="copyText('--primitive-error-color-palette-error30')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.error color palette.error40 --primitive-error-color-palette-error40 #ca0025">
+            <div class="swatch" style="background-color: #ca0025;">
+              <span class="swatch-label">#ca0025</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">error40</div>
+              <div class="token-path">primitive colors.error color palette.error40</div>
+              <div class="code-row">
+                <span>--primitive-error-color-palette-error40</span>
+                <button class="copy-btn" onclick="copyText('--primitive-error-color-palette-error40')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.error color palette.error50 --primitive-error-color-palette-error50 #f00038">
+            <div class="swatch" style="background-color: #f00038;">
+              <span class="swatch-label">#f00038</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">error50</div>
+              <div class="token-path">primitive colors.error color palette.error50</div>
+              <div class="code-row">
+                <span>--primitive-error-color-palette-error50</span>
+                <button class="copy-btn" onclick="copyText('--primitive-error-color-palette-error50')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.error color palette.error60 --primitive-error-color-palette-error60 #fc1740">
+            <div class="swatch" style="background-color: #fc1740;">
+              <span class="swatch-label">#fc1740</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">error60</div>
+              <div class="token-path">primitive colors.error color palette.error60</div>
+              <div class="code-row">
+                <span>--primitive-error-color-palette-error60</span>
+                <button class="copy-btn" onclick="copyText('--primitive-error-color-palette-error60')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.error color palette.error70 --primitive-error-color-palette-error70 #ff4152">
+            <div class="swatch" style="background-color: #ff4152;">
+              <span class="swatch-label">#ff4152</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">error70</div>
+              <div class="token-path">primitive colors.error color palette.error70</div>
+              <div class="code-row">
+                <span>--primitive-error-color-palette-error70</span>
+                <button class="copy-btn" onclick="copyText('--primitive-error-color-palette-error70')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.error color palette.error80 --primitive-error-color-palette-error80 #ff7273">
+            <div class="swatch" style="background-color: #ff7273;">
+              <span class="swatch-label">#ff7273</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">error80</div>
+              <div class="token-path">primitive colors.error color palette.error80</div>
+              <div class="code-row">
+                <span>--primitive-error-color-palette-error80</span>
+                <button class="copy-btn" onclick="copyText('--primitive-error-color-palette-error80')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.error color palette.error90 --primitive-error-color-palette-error90 #ffa29c">
+            <div class="swatch" style="background-color: #ffa29c;">
+              <span class="swatch-label">#ffa29c</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">error90</div>
+              <div class="token-path">primitive colors.error color palette.error90</div>
+              <div class="code-row">
+                <span>--primitive-error-color-palette-error90</span>
+                <button class="copy-btn" onclick="copyText('--primitive-error-color-palette-error90')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.error color palette.error95 --primitive-error-color-palette-error95 #ffd1cc">
+            <div class="swatch" style="background-color: #ffd1cc;">
+              <span class="swatch-label">#ffd1cc</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">error95</div>
+              <div class="token-path">primitive colors.error color palette.error95</div>
+              <div class="code-row">
+                <span>--primitive-error-color-palette-error95</span>
+                <button class="copy-btn" onclick="copyText('--primitive-error-color-palette-error95')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.error color palette.error98 --primitive-error-color-palette-error98 #ffe8e5">
+            <div class="swatch" style="background-color: #ffe8e5;">
+              <span class="swatch-label">#ffe8e5</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">error98</div>
+              <div class="token-path">primitive colors.error color palette.error98</div>
+              <div class="code-row">
+                <span>--primitive-error-color-palette-error98</span>
+                <button class="copy-btn" onclick="copyText('--primitive-error-color-palette-error98')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.error color palette.error99 --primitive-error-color-palette-error99 #fff6f4">
+            <div class="swatch" style="background-color: #fff6f4;">
+              <span class="swatch-label">#fff6f4</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">error99</div>
+              <div class="token-path">primitive colors.error color palette.error99</div>
+              <div class="code-row">
+                <span>--primitive-error-color-palette-error99</span>
+                <button class="copy-btn" onclick="copyText('--primitive-error-color-palette-error99')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.error color palette.error100 --primitive-error-color-palette-error100 #ffffff">
+            <div class="swatch" style="background-color: #ffffff;">
+              <span class="swatch-label">#ffffff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">error100</div>
+              <div class="token-path">primitive colors.error color palette.error100</div>
+              <div class="code-row">
+                <span>--primitive-error-color-palette-error100</span>
+                <button class="copy-btn" onclick="copyText('--primitive-error-color-palette-error100')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.success color palette.success0 --primitive-success-color-palette-success0 #000000">
+            <div class="swatch" style="background-color: #000000;">
+              <span class="swatch-label">#000000</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">success0</div>
+              <div class="token-path">primitive colors.success color palette.success0</div>
+              <div class="code-row">
+                <span>--primitive-success-color-palette-success0</span>
+                <button class="copy-btn" onclick="copyText('--primitive-success-color-palette-success0')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.success color palette.success10 --primitive-success-color-palette-success10 #072010">
+            <div class="swatch" style="background-color: #072010;">
+              <span class="swatch-label">#072010</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">success10</div>
+              <div class="token-path">primitive colors.success color palette.success10</div>
+              <div class="code-row">
+                <span>--primitive-success-color-palette-success10</span>
+                <button class="copy-btn" onclick="copyText('--primitive-success-color-palette-success10')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.success color palette.success20 --primitive-success-color-palette-success20 #003919">
+            <div class="swatch" style="background-color: #003919;">
+              <span class="swatch-label">#003919</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">success20</div>
+              <div class="token-path">primitive colors.success color palette.success20</div>
+              <div class="code-row">
+                <span>--primitive-success-color-palette-success20</span>
+                <button class="copy-btn" onclick="copyText('--primitive-success-color-palette-success20')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.success color palette.success30 --primitive-success-color-palette-success30 #005425">
+            <div class="swatch" style="background-color: #005425;">
+              <span class="swatch-label">#005425</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">success30</div>
+              <div class="token-path">primitive colors.success color palette.success30</div>
+              <div class="code-row">
+                <span>--primitive-success-color-palette-success30</span>
+                <button class="copy-btn" onclick="copyText('--primitive-success-color-palette-success30')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.success color palette.success40 --primitive-success-color-palette-success40 #006e35">
+            <div class="swatch" style="background-color: #006e35;">
+              <span class="swatch-label">#006e35</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">success40</div>
+              <div class="token-path">primitive colors.success color palette.success40</div>
+              <div class="code-row">
+                <span>--primitive-success-color-palette-success40</span>
+                <button class="copy-btn" onclick="copyText('--primitive-success-color-palette-success40')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.success color palette.success 50 --primitive-success-color-palette-success-50 #05894a">
+            <div class="swatch" style="background-color: #05894a;">
+              <span class="swatch-label">#05894a</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">success 50</div>
+              <div class="token-path">primitive colors.success color palette.success 50</div>
+              <div class="code-row">
+                <span>--primitive-success-color-palette-success-50</span>
+                <button class="copy-btn" onclick="copyText('--primitive-success-color-palette-success-50')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.success color palette.success 60 --primitive-success-color-palette-success-60 #1e9454">
+            <div class="swatch" style="background-color: #1e9454;">
+              <span class="swatch-label">#1e9454</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">success 60</div>
+              <div class="token-path">primitive colors.success color palette.success 60</div>
+              <div class="code-row">
+                <span>--primitive-success-color-palette-success-60</span>
+                <button class="copy-btn" onclick="copyText('--primitive-success-color-palette-success-60')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.success color palette.success 70 --primitive-success-color-palette-success-70 #3ba365">
+            <div class="swatch" style="background-color: #3ba365;">
+              <span class="swatch-label">#3ba365</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">success 70</div>
+              <div class="token-path">primitive colors.success color palette.success 70</div>
+              <div class="code-row">
+                <span>--primitive-success-color-palette-success-70</span>
+                <button class="copy-btn" onclick="copyText('--primitive-success-color-palette-success-70')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.success color palette.success 80 --primitive-success-color-palette-success-80 #69bc85">
+            <div class="swatch" style="background-color: #69bc85;">
+              <span class="swatch-label">#69bc85</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">success 80</div>
+              <div class="token-path">primitive colors.success color palette.success 80</div>
+              <div class="code-row">
+                <span>--primitive-success-color-palette-success-80</span>
+                <button class="copy-btn" onclick="copyText('--primitive-success-color-palette-success-80')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.success color palette.success 90 --primitive-success-color-palette-success-90 #99d4aa">
+            <div class="swatch" style="background-color: #99d4aa;">
+              <span class="swatch-label">#99d4aa</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">success 90</div>
+              <div class="token-path">primitive colors.success color palette.success 90</div>
+              <div class="code-row">
+                <span>--primitive-success-color-palette-success-90</span>
+                <button class="copy-btn" onclick="copyText('--primitive-success-color-palette-success-90')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.success color palette.success 95 --primitive-success-color-palette-success-95 #cbead3">
+            <div class="swatch" style="background-color: #cbead3;">
+              <span class="swatch-label">#cbead3</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">success 95</div>
+              <div class="token-path">primitive colors.success color palette.success 95</div>
+              <div class="code-row">
+                <span>--primitive-success-color-palette-success-95</span>
+                <button class="copy-btn" onclick="copyText('--primitive-success-color-palette-success-95')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.success color palette.success 98 --primitive-success-color-palette-success-98 #e5f5e9">
+            <div class="swatch" style="background-color: #e5f5e9;">
+              <span class="swatch-label">#e5f5e9</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">success 98</div>
+              <div class="token-path">primitive colors.success color palette.success 98</div>
+              <div class="code-row">
+                <span>--primitive-success-color-palette-success-98</span>
+                <button class="copy-btn" onclick="copyText('--primitive-success-color-palette-success-98')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.success color palette.success 99 --primitive-success-color-palette-success-99 #f5fbf6">
+            <div class="swatch" style="background-color: #f5fbf6;">
+              <span class="swatch-label">#f5fbf6</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">success 99</div>
+              <div class="token-path">primitive colors.success color palette.success 99</div>
+              <div class="code-row">
+                <span>--primitive-success-color-palette-success-99</span>
+                <button class="copy-btn" onclick="copyText('--primitive-success-color-palette-success-99')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.success color palette.success 100 --primitive-success-color-palette-success-100 #ffffff">
+            <div class="swatch" style="background-color: #ffffff;">
+              <span class="swatch-label">#ffffff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">success 100</div>
+              <div class="token-path">primitive colors.success color palette.success 100</div>
+              <div class="code-row">
+                <span>--primitive-success-color-palette-success-100</span>
+                <button class="copy-btn" onclick="copyText('--primitive-success-color-palette-success-100')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.warning color palette.warning0 --primitive-warning-color-palette-warning0 #000000">
+            <div class="swatch" style="background-color: #000000;">
+              <span class="swatch-label">#000000</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">warning0</div>
+              <div class="token-path">primitive colors.warning color palette.warning0</div>
+              <div class="code-row">
+                <span>--primitive-warning-color-palette-warning0</span>
+                <button class="copy-btn" onclick="copyText('--primitive-warning-color-palette-warning0')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.warning color palette.warning10 --primitive-warning-color-palette-warning10 #2e1600">
+            <div class="swatch" style="background-color: #2e1600;">
+              <span class="swatch-label">#2e1600</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">warning10</div>
+              <div class="token-path">primitive colors.warning color palette.warning10</div>
+              <div class="code-row">
+                <span>--primitive-warning-color-palette-warning10</span>
+                <button class="copy-btn" onclick="copyText('--primitive-warning-color-palette-warning10')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.warning color palette.warning20 --primitive-warning-color-palette-warning20 #502400">
+            <div class="swatch" style="background-color: #502400;">
+              <span class="swatch-label">#502400</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">warning20</div>
+              <div class="token-path">primitive colors.warning color palette.warning20</div>
+              <div class="code-row">
+                <span>--primitive-warning-color-palette-warning20</span>
+                <button class="copy-btn" onclick="copyText('--primitive-warning-color-palette-warning20')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.warning color palette.warning30 --primitive-warning-color-palette-warning30 #743500">
+            <div class="swatch" style="background-color: #743500;">
+              <span class="swatch-label">#743500</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">warning30</div>
+              <div class="token-path">primitive colors.warning color palette.warning30</div>
+              <div class="code-row">
+                <span>--primitive-warning-color-palette-warning30</span>
+                <button class="copy-btn" onclick="copyText('--primitive-warning-color-palette-warning30')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.warning color palette.warning40 --primitive-warning-color-palette-warning40 #964900">
+            <div class="swatch" style="background-color: #964900;">
+              <span class="swatch-label">#964900</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">warning40</div>
+              <div class="token-path">primitive colors.warning color palette.warning40</div>
+              <div class="code-row">
+                <span>--primitive-warning-color-palette-warning40</span>
+                <button class="copy-btn" onclick="copyText('--primitive-warning-color-palette-warning40')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.warning color palette.warning50 --primitive-warning-color-palette-warning50 #b76000">
+            <div class="swatch" style="background-color: #b76000;">
+              <span class="swatch-label">#b76000</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">warning50</div>
+              <div class="token-path">primitive colors.warning color palette.warning50</div>
+              <div class="code-row">
+                <span>--primitive-warning-color-palette-warning50</span>
+                <button class="copy-btn" onclick="copyText('--primitive-warning-color-palette-warning50')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.warning color palette.warning60 --primitive-warning-color-palette-warning60 #d37b2a">
+            <div class="swatch" style="background-color: #d37b2a;">
+              <span class="swatch-label">#d37b2a</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">warning60</div>
+              <div class="token-path">primitive colors.warning color palette.warning60</div>
+              <div class="code-row">
+                <span>--primitive-warning-color-palette-warning60</span>
+                <button class="copy-btn" onclick="copyText('--primitive-warning-color-palette-warning60')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.warning color palette.warning70 --primitive-warning-color-palette-warning70 #f2913c">
+            <div class="swatch" style="background-color: #f2913c;">
+              <span class="swatch-label">#f2913c</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">warning70</div>
+              <div class="token-path">primitive colors.warning color palette.warning70</div>
+              <div class="code-row">
+                <span>--primitive-warning-color-palette-warning70</span>
+                <button class="copy-btn" onclick="copyText('--primitive-warning-color-palette-warning70')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.warning color palette.warning80 --primitive-warning-color-palette-warning80 #ea9855">
+            <div class="swatch" style="background-color: #ea9855;">
+              <span class="swatch-label">#ea9855</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">warning80</div>
+              <div class="token-path">primitive colors.warning color palette.warning80</div>
+              <div class="code-row">
+                <span>--primitive-warning-color-palette-warning80</span>
+                <button class="copy-btn" onclick="copyText('--primitive-warning-color-palette-warning80')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.warning color palette.warning90 --primitive-warning-color-palette-warning90 #fab987">
+            <div class="swatch" style="background-color: #fab987;">
+              <span class="swatch-label">#fab987</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">warning90</div>
+              <div class="token-path">primitive colors.warning color palette.warning90</div>
+              <div class="code-row">
+                <span>--primitive-warning-color-palette-warning90</span>
+                <button class="copy-btn" onclick="copyText('--primitive-warning-color-palette-warning90')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.warning color palette.warning95 --primitive-warning-color-palette-warning95 #ffdbc0">
+            <div class="swatch" style="background-color: #ffdbc0;">
+              <span class="swatch-label">#ffdbc0</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">warning95</div>
+              <div class="token-path">primitive colors.warning color palette.warning95</div>
+              <div class="code-row">
+                <span>--primitive-warning-color-palette-warning95</span>
+                <button class="copy-btn" onclick="copyText('--primitive-warning-color-palette-warning95')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.warning color palette.warning98 --primitive-warning-color-palette-warning98 #ffeddf">
+            <div class="swatch" style="background-color: #ffeddf;">
+              <span class="swatch-label">#ffeddf</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">warning98</div>
+              <div class="token-path">primitive colors.warning color palette.warning98</div>
+              <div class="code-row">
+                <span>--primitive-warning-color-palette-warning98</span>
+                <button class="copy-btn" onclick="copyText('--primitive-warning-color-palette-warning98')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.warning color palette.warning99 --primitive-warning-color-palette-warning99 #fff8f2">
+            <div class="swatch" style="background-color: #fff8f2;">
+              <span class="swatch-label">#fff8f2</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">warning99</div>
+              <div class="token-path">primitive colors.warning color palette.warning99</div>
+              <div class="code-row">
+                <span>--primitive-warning-color-palette-warning99</span>
+                <button class="copy-btn" onclick="copyText('--primitive-warning-color-palette-warning99')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="primitive colors.warning color palette.warning100 --primitive-warning-color-palette-warning100 #ffffff">
+            <div class="swatch" style="background-color: #ffffff;">
+              <span class="swatch-label">#ffffff</span>
+            </div>
+            <div class="card-body">
+              <div class="token-name">warning100</div>
+              <div class="token-path">primitive colors.warning color palette.warning100</div>
+              <div class="code-row">
+                <span>--primitive-warning-color-palette-warning100</span>
+                <button class="copy-btn" onclick="copyText('--primitive-warning-color-palette-warning100')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+
+    <!-- Tab 3: Spacing -->
+    <div id="tab-spacing" class="tab-content" style="display:none;">
+      <h2 class="section-title">📐 Spacing Collection</h2>
+      <div class="grid">
+        
+          <div class="card token-card" data-search="spacing collection.no spacing --spacing-no-spacing 0px">
+            <div class="spacing-visual">
+              <div class="spacing-bar" style="width: 0px;"></div>
+            </div>
+            <div class="card-body">
+              <div class="token-name">no spacing</div>
+              <div class="token-path">0px</div>
+              <div class="code-row">
+                <span>--spacing-no-spacing</span>
+                <button class="copy-btn" onclick="copyText('--spacing-no-spacing')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="spacing collection.extra small spacing --spacing-extra-small-spacing 4px">
+            <div class="spacing-visual">
+              <div class="spacing-bar" style="width: 4px;"></div>
+            </div>
+            <div class="card-body">
+              <div class="token-name">extra small spacing</div>
+              <div class="token-path">4px</div>
+              <div class="code-row">
+                <span>--spacing-extra-small-spacing</span>
+                <button class="copy-btn" onclick="copyText('--spacing-extra-small-spacing')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="spacing collection.small spacing --spacing-small-spacing 8px">
+            <div class="spacing-visual">
+              <div class="spacing-bar" style="width: 8px;"></div>
+            </div>
+            <div class="card-body">
+              <div class="token-name">small spacing</div>
+              <div class="token-path">8px</div>
+              <div class="code-row">
+                <span>--spacing-small-spacing</span>
+                <button class="copy-btn" onclick="copyText('--spacing-small-spacing')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="spacing collection.medium spacing --spacing-medium-spacing 12px">
+            <div class="spacing-visual">
+              <div class="spacing-bar" style="width: 12px;"></div>
+            </div>
+            <div class="card-body">
+              <div class="token-name">medium spacing</div>
+              <div class="token-path">12px</div>
+              <div class="code-row">
+                <span>--spacing-medium-spacing</span>
+                <button class="copy-btn" onclick="copyText('--spacing-medium-spacing')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="spacing collection.base spacing --spacing-base-spacing 16px">
+            <div class="spacing-visual">
+              <div class="spacing-bar" style="width: 16px;"></div>
+            </div>
+            <div class="card-body">
+              <div class="token-name">base spacing</div>
+              <div class="token-path">16px</div>
+              <div class="code-row">
+                <span>--spacing-base-spacing</span>
+                <button class="copy-btn" onclick="copyText('--spacing-base-spacing')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="spacing collection.large spacing --spacing-large-spacing 20px">
+            <div class="spacing-visual">
+              <div class="spacing-bar" style="width: 20px;"></div>
+            </div>
+            <div class="card-body">
+              <div class="token-name">large spacing</div>
+              <div class="token-path">20px</div>
+              <div class="code-row">
+                <span>--spacing-large-spacing</span>
+                <button class="copy-btn" onclick="copyText('--spacing-large-spacing')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="spacing collection.extra large spacing --spacing-extra-large-spacing 24px">
+            <div class="spacing-visual">
+              <div class="spacing-bar" style="width: 24px;"></div>
+            </div>
+            <div class="card-body">
+              <div class="token-name">extra large spacing</div>
+              <div class="token-path">24px</div>
+              <div class="code-row">
+                <span>--spacing-extra-large-spacing</span>
+                <button class="copy-btn" onclick="copyText('--spacing-extra-large-spacing')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="spacing collection.very large spacing --spacing-very-large-spacing 32px">
+            <div class="spacing-visual">
+              <div class="spacing-bar" style="width: 32px;"></div>
+            </div>
+            <div class="card-body">
+              <div class="token-name">very large spacing</div>
+              <div class="token-path">32px</div>
+              <div class="code-row">
+                <span>--spacing-very-large-spacing</span>
+                <button class="copy-btn" onclick="copyText('--spacing-very-large-spacing')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+
+    <!-- Tab 4: Typography -->
+    <div id="tab-typography" class="tab-content" style="display:none;">
+      <h2 class="section-title">✍️ Typography System</h2>
+      <table class="typo-table">
+        <thead>
+          <tr>
+            <th>Style Name</th>
+            <th>Font Size</th>
+            <th>Weight</th>
+            <th>Line Height</th>
+            <th>Letter Spacing</th>
+            <th>Live Preview</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr class="token-card" data-search="caption">
+              <td style="font-weight:700; text-transform: capitalize; color:#8b5cf6;">caption</td>
+              <td><code>12px</code></td>
+              <td><code>400</code></td>
+              <td><code>16px</code></td>
+              <td><code>0.4px</code></td>
+              <td>
+                <div class="typo-preview" style="
+                  font-size: 12px;
+                  font-weight: 400;
+                  line-height: 16px;
+                  letter-spacing: 0.4px;
+                  font-family: Inter, sans-serif;
+                ">
+                  The quick brown fox jumps over the lazy dog.
+                </div>
+              </td>
+            </tr>
+          
+            <tr class="token-card" data-search="overline">
+              <td style="font-weight:700; text-transform: capitalize; color:#8b5cf6;">overline</td>
+              <td><code>12px</code></td>
+              <td><code>500</code></td>
+              <td><code>16px</code></td>
+              <td><code>2px</code></td>
+              <td>
+                <div class="typo-preview" style="
+                  font-size: 12px;
+                  font-weight: 500;
+                  line-height: 16px;
+                  letter-spacing: 2px;
+                  font-family: Inter, sans-serif;
+                ">
+                  The quick brown fox jumps over the lazy dog.
+                </div>
+              </td>
+            </tr>
+          
+            <tr class="token-card" data-search="display">
+              <td style="font-weight:700; text-transform: capitalize; color:#8b5cf6;">display</td>
+              <td><code>N/A</code></td>
+              <td><code>400</code></td>
+              <td><code>N/A</code></td>
+              <td><code>0</code></td>
+              <td>
+                <div class="typo-preview" style="
+                  font-size: 16px;
+                  font-weight: 400;
+                  line-height: normal;
+                  letter-spacing: normal;
+                  font-family: Inter, sans-serif;
+                ">
+                  The quick brown fox jumps over the lazy dog.
+                </div>
+              </td>
+            </tr>
+          
+            <tr class="token-card" data-search="headline">
+              <td style="font-weight:700; text-transform: capitalize; color:#8b5cf6;">headline</td>
+              <td><code>N/A</code></td>
+              <td><code>400</code></td>
+              <td><code>N/A</code></td>
+              <td><code>0</code></td>
+              <td>
+                <div class="typo-preview" style="
+                  font-size: 16px;
+                  font-weight: 400;
+                  line-height: normal;
+                  letter-spacing: normal;
+                  font-family: Inter, sans-serif;
+                ">
+                  The quick brown fox jumps over the lazy dog.
+                </div>
+              </td>
+            </tr>
+          
+            <tr class="token-card" data-search="title">
+              <td style="font-weight:700; text-transform: capitalize; color:#8b5cf6;">title</td>
+              <td><code>N/A</code></td>
+              <td><code>400</code></td>
+              <td><code>N/A</code></td>
+              <td><code>0</code></td>
+              <td>
+                <div class="typo-preview" style="
+                  font-size: 16px;
+                  font-weight: 400;
+                  line-height: normal;
+                  letter-spacing: normal;
+                  font-family: Inter, sans-serif;
+                ">
+                  The quick brown fox jumps over the lazy dog.
+                </div>
+              </td>
+            </tr>
+          
+            <tr class="token-card" data-search="body">
+              <td style="font-weight:700; text-transform: capitalize; color:#8b5cf6;">body</td>
+              <td><code>N/A</code></td>
+              <td><code>400</code></td>
+              <td><code>N/A</code></td>
+              <td><code>0</code></td>
+              <td>
+                <div class="typo-preview" style="
+                  font-size: 16px;
+                  font-weight: 400;
+                  line-height: normal;
+                  letter-spacing: normal;
+                  font-family: Inter, sans-serif;
+                ">
+                  The quick brown fox jumps over the lazy dog.
+                </div>
+              </td>
+            </tr>
+          
+            <tr class="token-card" data-search="button">
+              <td style="font-weight:700; text-transform: capitalize; color:#8b5cf6;">button</td>
+              <td><code>N/A</code></td>
+              <td><code>400</code></td>
+              <td><code>N/A</code></td>
+              <td><code>0</code></td>
+              <td>
+                <div class="typo-preview" style="
+                  font-size: 16px;
+                  font-weight: 400;
+                  line-height: normal;
+                  letter-spacing: normal;
+                  font-family: Inter, sans-serif;
+                ">
+                  The quick brown fox jumps over the lazy dog.
+                </div>
+              </td>
+            </tr>
+          
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Tab 5: Effects -->
+    <div id="tab-effects" class="tab-content" style="display:none;">
+      <h2 class="section-title">✨ Elevation & Effect Shadows</h2>
+      <div class="grid">
+        
+          <div class="card token-card" data-search="effect.umbra key shadow (hard) --shadow-umbra-key-shadow-hard">
+            <div class="card-body">
+              <div class="shadow-box" style="box-shadow: 4px 6px 8px 2px rgba(0, 0, 0, 0.14);">
+                umbra key shadow (hard)
+              </div>
+              <div class="token-name">umbra key shadow (hard)</div>
+              <div class="token-path">4px 6px 8px 2px rgba(0, 0, 0, 0.14)</div>
+              <div class="code-row">
+                <span>--shadow-umbra-key-shadow-hard</span>
+                <button class="copy-btn" onclick="copyText('--shadow-umbra-key-shadow-hard')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="effect.penumbra key shadow (medium) --shadow-penumbra-key-shadow-medium">
+            <div class="card-body">
+              <div class="shadow-box" style="box-shadow: 2px 4px 6px 0px rgba(0, 0, 0, 0.12);">
+                penumbra key shadow (medium)
+              </div>
+              <div class="token-name">penumbra key shadow (medium)</div>
+              <div class="token-path">2px 4px 6px 0px rgba(0, 0, 0, 0.12)</div>
+              <div class="code-row">
+                <span>--shadow-penumbra-key-shadow-medium</span>
+                <button class="copy-btn" onclick="copyText('--shadow-penumbra-key-shadow-medium')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="card token-card" data-search="effect.ambient shadow (soft) --shadow-ambient-shadow-soft">
+            <div class="card-body">
+              <div class="shadow-box" style="box-shadow: 2px 2px 20px 0px rgba(0, 0, 0, 0.12);">
+                ambient shadow (soft)
+              </div>
+              <div class="token-name">ambient shadow (soft)</div>
+              <div class="token-path">2px 2px 20px 0px rgba(0, 0, 0, 0.12)</div>
+              <div class="code-row">
+                <span>--shadow-ambient-shadow-soft</span>
+                <button class="copy-btn" onclick="copyText('--shadow-ambient-shadow-soft')">Copy</button>
+              </div>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast">Copied to clipboard!</div>
+
+  <script>
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+      
+      event.target.classList.add('active');
+      document.getElementById('tab-' + tabName).style.display = 'block';
+    }
+
+    function filterTokens() {
+      const q = document.getElementById('tokenSearch').value.toLowerCase();
+      document.querySelectorAll('.token-card').forEach(card => {
+        const text = card.getAttribute('data-search').toLowerCase();
+        if (text.includes(q)) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function copyText(str) {
+      navigator.clipboard.writeText(str).then(() => {
+        const toast = document.getElementById('toast');
+        toast.innerText = 'Copied "' + str + '" to clipboard!';
+        toast.style.display = 'block';
+        setTimeout(() => { toast.style.display = 'none'; }, 2500);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "sentinel-design-tokens",
+  "version": "1.0.0",
+  "description": "Design system token converter and documentation generator separating Primitive Colors (Foundations) from Color Roles (UI Rules).",
+  "main": "convert-tokens.js",
+  "type": "module",
+  "scripts": {
+    "build:tokens": "node convert-tokens.js",
+    "start": "node convert-tokens.js"
+  },
+  "keywords": [
+    "design-tokens",
+    "design-system",
+    "color-roles",
+    "primitive-colors",
+    "css-variables",
+    "style-dictionary"
+  ],
+  "author": "Sentinel Design System Team",
+  "license": "MIT"
+}
