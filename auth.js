@@ -160,13 +160,13 @@ function handleSignupSubmit(e) {
     isValid = false;
   }
 
-  if (!termsCheck.checked) {
-    showAlert('You must accept the Terms of Service & Privacy Policy to sign up.', 'error');
+  if (!isValid) {
+    showAlert('Please correct the errors in the form.', 'error');
     return;
   }
 
-  if (!isValid) {
-    showAlert('Please correct the errors in the form.', 'error');
+  if (!termsCheck.checked) {
+    showAlert('You must accept the Terms of Service & Privacy Policy to sign up.', 'error');
     return;
   }
 
